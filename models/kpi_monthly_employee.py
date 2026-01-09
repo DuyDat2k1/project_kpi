@@ -46,8 +46,9 @@ class KPIMonthlyEmployee(models.Model):
             else:
                 task_score = record._kpi_task_score() or 0.0
                 discipline_score = record._kpi_discipline() or 0.0
-                print(task_score, discipline_score)
                 record.kpi_actual = task_score * 0.7 + discipline_score * 0.3
+                record.kpi_actual = fields.float_round(record.kpi_actual, precision_digits=2)
+
 
     # ====== Compute KPI score ======
     @api.depends("kpi_actual", "kpi_target", "kpi_weight")

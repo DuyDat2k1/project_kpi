@@ -26,6 +26,8 @@
         "views/hr_attendance_view.xml",
         "views/task_line_view.xml",
         "views/kpi_monthly_employee_view.xml",
+        'reports/kpi_monthly_employee.xml',
+        'views/kpi_monthly_employee_report.xml',
         
     ],
     "installable": True,
