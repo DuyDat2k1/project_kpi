@@ -1,0 +1,10 @@
+<odoo>
+    <menuitem id="menu_project_kpi_root"
+              name="KPI"
+              parent="project.menu_main_pm"/>
+
+    <menuitem id="menu_project_kpi_report"
+              name="Báo cáo KPI"
+              parent="menu_project_kpi_root"
+              action="action_project_task_kpi_report"/>
+</odoo>

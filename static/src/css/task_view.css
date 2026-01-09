@@ -1,0 +1,9 @@
+.kpi-inline .o_stat_info {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.kpi-inline .o_stat_value {
+    margin-top: 0;
+}

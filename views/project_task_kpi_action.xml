@@ -1,0 +1,7 @@
+<odoo>
+    <record id="action_project_task_kpi_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo KPI</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,pivot,graph</field>
+    </record>
+</odoo>

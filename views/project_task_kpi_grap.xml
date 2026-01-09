@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_project_task_kpi_graph" model="ir.ui.view">
+        <field name="name">project.task.kpi.graph</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <graph string="Dashboard KPI" type="bar">
+                <field name="month_kpi_score" type="measure"/>
+                <field name="kpi_month" type="row"/>
+                <field name="user_ids" type="col"/>
+            </graph>
+        </field>
+    </record>
+</odoo>

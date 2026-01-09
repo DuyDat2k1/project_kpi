@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ================= TREE VIEW ================= -->
+    <record id="view_kpi_monthly_employee_tree" model="ir.ui.view">
+        <field name="name">kpi.monthly.employee.tree</field>
+        <field name="model">kpi.monthly.employee</field>
+        <field name="arch" type="xml">
+            <tree string="KPI tháng theo nhân viên">
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="employee_id"/>
+                <field name="kpi_weight"/>
+                <field name="kpi_target"/>
+                <field name="kpi_actual"/>
+                <field name="kpi_score"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ================= FORM VIEW ================= -->
+    <record id="view_kpi_monthly_employee_form" model="ir.ui.view">
+        <field name="name">kpi.monthly.employee.form</field>
+        <field name="model">kpi.monthly.employee</field>
+        <field name="arch" type="xml">
+            <form string="KPI tháng theo nhân viên">
+                <sheet>
+
+                    <group col="2">
+                        <group>
+                            <field name="task_id"/>
+                            <field name="employee_id"/>
+                        </group>
+                        <group>
+                            <field name="kpi_weight"/>
+                            <field name="kpi_target"/>
+                        </group>
+                    </group>
+
+                    <group col="2">
+                        <field name="kpi_actual" readonly="1"/>
+                        <field name="kpi_score" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Dòng công việc KPI">
+                            <field name="task_line_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= ACTION ================= -->
+    <record id="action_kpi_monthly_employee" model="ir.actions.act_window">
+        <field name="name">KPI tháng theo nhân viên</field>
+        <field name="res_model">kpi.monthly.employee</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ================= MENU ================= -->
+    <menuitem id="menu_kpi_monthly_employee"
+              name="KPI tháng theo nhân viên"
+              parent="project.menu_main_pm"
+              action="action_kpi_monthly_employee"
+              sequence="20"/>
+</odoo>

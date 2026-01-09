@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_resource_calendar_form_beautiful" model="ir.ui.view">
+        <field name="name">resource.calendar.form.beautiful</field>
+        <field name="model">resource.calendar</field>
+        <field name="inherit_id" ref="resource.resource_calendar_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//page[@name='working_hours']" position="replace">
+                <page string="Giờ Làm Việc" name="working_schedule">
+                    
+                    <!-- Thông báo -->
+                    <div class="alert alert-info" role="alert">
+                        <strong>Lịch làm việc:</strong> Cấu hình giờ làm việc cho công ty/nhân viên
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="hours_per_day" 
+                                   string="Số giờ làm việc/ngày"/>
+                        </group>
+                        <group>
+                            <field name="company_id" 
+                                   groups="base.group_multi_company"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    
+                    <separator string="Danh Sách Ca Làm Việc"/>
+                    
+                    <field name="attendance_ids" 
+                           domain="[('day_period', '!=', 'lunch')]"
+                           mode="tree">
+                        <tree string="Ca Làm Việc" 
+                              editable="bottom"
+                              decoration-success="dayofweek in ['0','1','2','3','4']"
+                              decoration-warning="dayofweek == '5'"
+                              decoration-danger="dayofweek == '6'">
+                            
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" string="Tên ca"/>
+                            <field name="dayofweek" string="Ngày"/>
+                            <field name="hour_from" widget="float_time" string="Bắt đầu"/>
+                            <field name="hour_to" widget="float_time" string="Kết thúc"/>
+                            <field name="week_type" string="Tuần" optional="show"/>
+                            <field name="day_period" invisible="1"/>
+                        </tree>
+                    </field>
+                    
+                    <div class="alert alert-warning" 
+                         invisible="not two_weeks_calendar">
+                        <field name="two_weeks_explanation" readonly="1"/>
+                    </div>
+                    
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

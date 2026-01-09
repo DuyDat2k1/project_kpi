@@ -1,0 +1,16 @@
+<odoo>
+    <record id="view_project_task_kpi_tree" model="ir.ui.view">
+        <field name="name">project.task.kpi.tree</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách KPI">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="kpi_month"/>
+                <field name="month_kpi_weight" optional="show"/>
+                <field name="sum_kpi_monthly_employee" optional="hide" readonly="1"/>
+                <field name="month_kpi_score" optional="show" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

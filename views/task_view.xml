@@ -1,0 +1,71 @@
+<odoo>
+    <!-- Form View -->
+    <record id="view_task_form_kpi" model="ir.ui.view">
+        <field name="name">project.task.form.kpi</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_task_lines"
+                        type="object"
+                        class="oe_stat_button text-primary"
+                        icon="fa-tasks">
+                    <field name="task_line_count" widget="statinfo"/>
+                </button>
+           </xpath>
+            <!-- Option 1: Thêm sau field cụ thể -->
+            <xpath expr="//notebook" position="inside">
+                <page string="KPI">
+                    <group string="THÔNG TIN KPI" colspan="2">
+                        <group>
+                            <field name="kpi_month"/>
+                            <field name="month_kpi_weight"/>
+                        </group>
+
+                        <group>
+                            <field name="sum_kpi_monthly_employee" readonly="1"/>
+                            <field name="month_kpi_score" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+
+            </xpath>
+            
+            <!-- Option 2: Thêm vào page cụ thể -->
+            <!-- <xpath expr="//page[@name='description_page']" position="after">
+                <page string="KPI" name="kpi_page">
+                    <group>
+                        <group string="Thông tin KPI">
+                            <field name="kpi_month"/>
+                            <field name="month_kpi_weight"/>
+                            <field name="sum_kpi_score_task_line" readonly="1"/>
+                            <field name="month_kpi_score" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath> -->
+            
+        </field>
+    </record>
+    
+    <!-- Tree View -->
+    <record id="view_task_tree_kpi" model="ir.ui.view">
+        <field name="name">project.task.tree.kpi</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            
+            <!-- Thêm field sau field cụ thể -->
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="kpi_month" optional="show"/>
+                <field name="task_line_ids" />
+                <field name="month_kpi_weight" optional="show"/>
+                <field name="sum_kpi_monthly_employee" optional="hide" readonly="1"/>
+                <field name="month_kpi_score" optional="show" readonly="1"/>
+            </xpath>
+            
+        </field>
+    </record>
+  
+    
+</odoo>

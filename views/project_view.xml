@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_project_form_kpi" model="ir.ui.view">
+        <field name="name">project.project.form.kpi</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Kế hoạch and KPI">
+                    <group>
+                        <field name="year" widget="integer" options="{'no_grouping': True}"/>
+                        <field name="department_id"/>
+                    </group>
+                    <group>
+                        <field name="kpi_year_target"/>
+                        <field name="kpi_year_score" readonly="1"/>
+                        <field name="kpi_year_percent" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_project_tree_kpi" model="ir.ui.view">
+        <field name="name">project.project.tree.kpi</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <!-- Chèn sau assignee -->
+            <xpath expr="//tree/field[@name='user_id']" position="after">
+                <field name="kpi_year_target"/>
+                <field name="kpi_year_score"/>
+                <field name="kpi_year_percent"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

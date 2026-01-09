@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kpi_task_line_all_user,kpi.task.line.all,model_kpi_task_line,base.group_user,1,0,0,0
+access_kpi_monthly_employee_user,kpi.monthly.employee user,model_kpi_monthly_employee,base.group_user,1,1,1,1
+access_kpi_task_line_assigner,kpi.task.line.assigner,model_kpi_task_line,project_kpi.group_task_assigner,0,1,1,1
+access_kpi_task_line_performer,kpi.task.line.performer,model_kpi_task_line,project_kpi.group_task_performer,0,1,0,0

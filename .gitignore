@@ -1,0 +1,64 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# ========================
+# Odoo
+# ========================
+*.log
+*.pot
+*.po~
+.odoo/
+.odoo-server/
+.odoo.conf
+
+# Odoo filestore (KHÔNG BAO GIỜ COMMIT)
+filestore/
+data/
+sessions/
+
+# ========================
+# Virtualenv
+# ========================
+venv/
+.env/
+.envrc
+
+# ========================
+# IDE / Editor
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ========================
+# OS
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Build / Dist
+# ========================
+build/
+dist/
+*.egg-info/
+
+# ========================
+# Test / Coverage
+# ========================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ========================
+# Backup files
+# ========================
+*.bak
+*.old
