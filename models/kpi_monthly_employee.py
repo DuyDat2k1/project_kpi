@@ -16,7 +16,11 @@ class KPIMonthlyEmployee(models.Model):
     kpi_target = fields.Float(string='KPI mục tiêu tháng', required=True)
     kpi_actual = fields.Float(string='KPI thực tế tháng', readonly=True, compute='_compute_kpi_actual')
     kpi_score = fields.Float(string='Điểm KPI tháng', compute='_compute_kpi_score', store=True, readonly=True)
-
+    _sql_constraints = [
+        ('employee_task_month_unique',
+         'unique(employee_id, task_id, task_id)',
+         'Nhân viên không được có 2 KPI cùng một tháng cho cùng công việc!')
+    ]
     # ====== Compute task_line_ids theo employee ======
     @api.depends('task_id', 'employee_id')
     def _compute_task_lines_for_employee(self):
@@ -95,7 +99,6 @@ class KPIMonthlyEmployee(models.Model):
             return 0.0
 
         list_task_lines = self.get_task_lines_for_employee(self.employee_id.id)
-        print("LIST TASK LINES:", list_task_lines)
         if not list_task_lines:
             return 100.0
 
