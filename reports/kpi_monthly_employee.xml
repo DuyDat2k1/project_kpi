@@ -1,257 +1,191 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <template id="kpi_monthly_employee_report">
+        <!-- Sử dụng layout chuẩn của Odoo -->
+        <t t-call="web.external_layout">
+            <main>
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <style>
+                            /* Ẩn header mặc định của Odoo */
+                            .header {
+                                display: none !important;
+                            }
 
-<template id="kpi_monthly_employee_report">
-    <t t-call="web.external_layout">
-        <t t-foreach="docs" t-as="doc">
+                            .kpi-report-title {
+                                text-align: center;
+                                font-size: 24px;
+                                font-weight: bold;
+                                color: #2c3e50;
+                                margin: 30px 0;
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                border-bottom: 3px solid #7c7bad;
+                                padding-bottom: 15px;
+                            }
 
-            <div class="page">
-                <style>
-                    /* Ẩn header mặc định của Odoo */
-                    .header {
-                        display: none !important;
-                    }
-                    
-                    .kpi-report-title {
-                        text-align: center;
-                        font-size: 24px;
-                        font-weight: bold;
-                        color: #2c3e50;
-                        margin: 30px 0;
-                        text-transform: uppercase;
-                        letter-spacing: 1px;
-                        border-bottom: 3px solid #7c7bad;
-                        padding-bottom: 15px;
-                    }
-                    
-                    .info-section {
-                        background-color: #f8f9fa;
-                        padding: 20px;
-                        border-radius: 8px;
-                        margin: 20px 0;
-                        border-left: 4px solid #7c7bad;
-                    }
-                    
-                    .info-row {
-                        margin-bottom: 10px;
-                        font-size: 14px;
-                    }
-                    
-                    .info-label {
-                        font-weight: bold;
-                        color: #555;
-                        display: inline-block;
-                        min-width: 120px;
-                    }
-                    
-                    .info-value {
-                        color: #333;
-                    }
-                    
-                    .section-title {
-                        font-size: 18px;
-                        font-weight: bold;
-                        color: #2c3e50;
-                        margin: 25px 0 15px 0;
-                        padding-bottom: 8px;
-                        border-bottom: 2px solid #e0e0e0;
-                    }
-                    
-                    .kpi-table {
-                        width: 100%;
-                        margin-top: 15px;
-                        border-collapse: collapse;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-                    }
-                    
-                    .kpi-table thead {
-                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                        color: white;
-                    }
-                    
-                    .kpi-table th {
-                        padding: 15px;
-                        text-align: left;
-                        font-weight: 600;
-                        font-size: 13px;
-                        text-transform: uppercase;
-                        letter-spacing: 0.5px;
-                        border: none;
-                    }
-                    
-                    .kpi-table td {
-                        padding: 15px;
-                        border: 1px solid #e0e0e0;
-                        font-size: 14px;
-                        background-color: white;
-                    }
-                    
-                    .kpi-table tbody tr:hover {
-                        background-color: #f5f7fa !important;
-                    }
-                    
-                    .kpi-target {
-                        color: #27ae60;
-                        font-weight: 600;
-                    }
-                    
-                    .kpi-actual {
-                        font-weight: bold;
-                        color: #2c3e50;
-                    }
-                    
-                    .kpi-score {
-                        font-size: 16px;
-                        font-weight: bold;
-                        color: #7c7bad;
-                    }
-                    
-                    .task-table {
-                        width: 100%;
-                        margin-top: 15px;
-                        border-collapse: collapse;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-                    }
-                    
-                    .task-table thead {
-                        background-color: #34495e;
-                        color: white;
-                    }
-                    
-                    .task-table th {
-                        padding: 12px 15px;
-                        text-align: left;
-                        font-weight: 600;
-                        font-size: 13px;
-                        text-transform: uppercase;
-                        border: none;
-                    }
-                    
-                    .task-table td {
-                        padding: 12px 15px;
-                        border: 1px solid #e0e0e0;
-                        font-size: 13px;
-                    }
-                    
-                    .task-table tbody tr:nth-child(even) {
-                        background-color: #f8f9fa;
-                    }
-                    
-                    .task-table tbody tr:nth-child(odd) {
-                        background-color: white;
-                    }
-                    
-                    .status-badge {
-                        display: inline-block;
-                        padding: 5px 15px;
-                        border-radius: 15px;
-                        font-size: 12px;
-                        font-weight: 600;
-                        text-transform: capitalize;
-                    }
-                    
-                    .status-done {
-                        background-color: #d4edda;
-                        color: #155724;
-                    }
-                    
-                    .status-in_progress {
-                        background-color: #fff3cd;
-                        color: #856404;
-                    }
-                    
-                    .status-pending {
-                        background-color: #d1ecf1;
-                        color: #0c5460;
-                    }
-                    
-                    .status-cancelled {
-                        background-color: #f8d7da;
-                        color: #721c24;
-                    }
-                </style>
+                            .info-section {
+                                background-color: #f8f9fa;
+                                padding: 20px;
+                                border-radius: 8px;
+                                margin: 20px 0;
+                                border-left: 4px solid #7c7bad;
+                            }
 
-                <h2 class="kpi-report-title">
-                    BÁO CÁO KPI THÁNG
-                </h2>
+                            .info-row {
+                                margin-bottom: 10px;
+                                font-size: 14px;
+                            }
 
-                <div class="info-section">
-                    <div class="info-row">
-                        <span class="info-label">Nhân viên:</span>
-                        <span class="info-value" t-esc="doc.employee_id.name"/>
+                            .info-label {
+                                font-weight: bold;
+                                color: #555;
+                                display: inline-block;
+                                min-width: 120px;
+                            }
+
+                            .info-value {
+                                color: #333;
+                            }
+
+                            .section-title {
+                                font-size: 18px;
+                                font-weight: bold;
+                                color: #2c3e50;
+                                margin: 25px 0 15px 0;
+                                padding-bottom: 8px;
+                                border-bottom: 2px solid #e0e0e0;
+                            }
+
+                            .kpi-table {
+                                width: 100%;
+                                margin-top: 15px;
+                                border-collapse: collapse;
+                                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                            }
+
+                            .kpi-table thead {
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                color: white;
+                            }
+
+                            .kpi-table th, .kpi-table td {
+                                padding: 12px;
+                                border: 1px solid #e0e0e0;
+                                text-align: left;
+                                font-size: 14px;
+                            }
+
+                            .kpi-target { color: #27ae60; font-weight: 600; }
+                            .kpi-actual { font-weight: bold; color: #2c3e50; }
+                            .kpi-score { font-size: 16px; font-weight: bold; color: #7c7bad; }
+
+                            .task-table {
+                                width: 100%;
+                                margin-top: 15px;
+                                border-collapse: collapse;
+                                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                            }
+
+                            .task-table thead { background-color: #34495e; color: white; }
+                            .task-table th, .task-table td { padding: 12px; border: 1px solid #e0e0e0; font-size: 13px; }
+
+                            .task-table tbody tr:nth-child(even) { background-color: #f8f9fa; }
+                            .task-table tbody tr:nth-child(odd) { background-color: white; }
+
+                            .status-badge {
+                                display: inline-block;
+                                padding: 5px 15px;
+                                border-radius: 15px;
+                                font-size: 12px;
+                                font-weight: 600;
+                                text-transform: capitalize;
+                            }
+
+                            .status-done { background-color: #d4edda; color: #155724; }
+                            .status-in_progress { background-color: #fff3cd; color: #856404; }
+                            .status-pending { background-color: #d1ecf1; color: #0c5460; }
+                            .status-cancelled { background-color: #f8d7da; color: #721c24; }
+                        </style>
+
+                        <!-- Tiêu đề báo cáo -->
+                        <h2 class="kpi-report-title">BÁO CÁO KPI THÁNG</h2>
+
+                        <!-- Thông tin nhân viên -->
+                        <div class="info-section">
+                            <div class="info-row">
+                                <span class="info-label">Nhân viên:</span>
+                                <span class="info-value" t-esc="doc.employee_id.name"/>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Công việc:</span>
+                                <span class="info-value" t-esc="doc.task_id.name"/>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Tháng:</span>
+                                <span class="info-value" t-esc="doc.task_id.kpi_month"/>
+                            </div>
+                        </div>
+
+                        <!-- KPI Summary -->
+                        <h4 class="section-title">Kết Quả KPI</h4>
+                        <table class="kpi-table">
+                            <thead>
+                                <tr>
+                                    <th>KPI Mục Tiêu</th>
+                                    <th>KPI Thực Tế</th>
+                                    <th>Trọng Số (%)</th>
+                                    <th>Điểm KPI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="kpi-target" t-esc="doc.kpi_target"/>
+                                    <td class="kpi-actual" t-esc="doc.kpi_actual"/>
+                                    <td t-esc="doc.kpi_weight"/>
+                                    <td class="kpi-score" t-esc="doc.kpi_score"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Task lines -->
+                        <h4 class="section-title">Danh Sách Công Việc</h4>
+                        <table class="task-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên Công Việc</th>
+                                    <th>Trạng Thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.task_line_ids" t-as="line">
+                                    <tr>
+                                        <td t-esc="line.name"/>
+                                        <td>
+                                            <t t-if="line.state == 'done'">
+                                                <span class="status-badge status-done">Hoàn thành</span>
+                                            </t>
+                                            <t t-elif="line.state == 'in_progress'">
+                                                <span class="status-badge status-in_progress">Đang thực hiện</span>
+                                            </t>
+                                            <t t-elif="line.state == 'pending'">
+                                                <span class="status-badge status-pending">Chờ xử lý</span>
+                                            </t>
+                                            <t t-elif="line.state == 'cancelled'">
+                                                <span class="status-badge status-cancelled">Đã hủy</span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="status-badge" t-esc="line.state"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
                     </div>
-
-                    <div class="info-row">
-                        <span class="info-label">Công việc:</span>
-                        <span class="info-value" t-esc="doc.task_id.name"/>
-                    </div>
-
-                    <div class="info-row">
-                        <span class="info-label">Tháng:</span>
-                        <span class="info-value" t-esc="doc.task_id.kpi_month"/>
-                    </div>
-                </div>
-
-                <!-- KPI Summary -->
-                <h4 class="section-title">Kết Quả KPI</h4>
-                <table class="kpi-table">
-                    <thead>
-                        <tr>
-                            <th>KPI Mục Tiêu</th>
-                            <th>KPI Thực Tế</th>
-                            <th>Trọng Số (%)</th>
-                            <th>Điểm KPI</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="kpi-target" t-esc="doc.kpi_target"/>
-                            <td class="kpi-actual" t-esc="doc.kpi_actual"/>
-                            <td t-esc="doc.kpi_weight"/>
-                            <td class="kpi-score" t-esc="doc.kpi_score"/>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <!-- Task lines -->
-                <h4 class="section-title">Danh Sách Công Việc</h4>
-                <table class="task-table">
-                    <thead>
-                        <tr>
-                            <th>Tên Công Việc</th>
-                            <th>Trạng Thái</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <t t-foreach="doc.task_line_ids" t-as="line">
-                            <tr>
-                                <td t-esc="line.name"/>
-                                <td>
-                                    <t t-if="line.state == 'done'">
-                                        <span class="status-badge status-done">Hoàn thành</span>
-                                    </t>
-                                    <t t-elif="line.state == 'in_progress'">
-                                        <span class="status-badge status-in_progress">Đang thực hiện</span>
-                                    </t>
-                                    <t t-elif="line.state == 'pending'">
-                                        <span class="status-badge status-pending">Chờ xử lý</span>
-                                    </t>
-                                    <t t-elif="line.state == 'cancelled'">
-                                        <span class="status-badge status-cancelled">Đã hủy</span>
-                                    </t>
-                                    <t t-else="">
-                                        <span class="status-badge" t-esc="line.state"/>
-                                    </t>
-                                </td>
-                            </tr>
-                        </t>
-                    </tbody>
-                </table>
-
-            </div>
-
+                </t>
+            </main>
         </t>
-    </t>
-</template>
-
+    </template>
 </odoo>
